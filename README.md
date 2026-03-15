@@ -1,6 +1,6 @@
 Solarplus ☀️
 Solarplus is a modern, high-conversion landing page for solar energy solutions. This project is a product of Vibe Coding—built through rapid iteration and creative collaboration with Gemini AI Studio.
-🚀 Live Demo | 📂 Source Code
+
 ⚡ Built with Vibe Coding
 This project was developed using a "Vibe Coding" workflow:
  * AI-First Development: Architected and refined using Gemini AI Studio.
