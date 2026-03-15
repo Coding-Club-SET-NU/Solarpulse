@@ -45,9 +45,9 @@ export const Benefits: React.FC = () => {
   return (
     <div className="py-12 space-y-16">
       <div className="text-center max-w-2xl mx-auto">
-        <h1 className="text-4xl font-bold text-stone-900 dark:text-white mb-6">Why Go Solar?</h1>
+        <h1 className="text-4xl font-bold text-stone-900 dark:text-white mb-6">The Power of Clean Energy</h1>
         <p className="text-lg text-stone-600 dark:text-stone-400">
-          Discover the multifaceted benefits of solar energy, from your wallet to the planet.
+          Switching to solar is more than just a financial decision—it\'s a commitment to a sustainable future for our planet.
         </p>
       </div>
 

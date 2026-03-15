@@ -11,6 +11,8 @@
   }
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 .dark {
   color-scheme: dark;
 }

@@ -36,7 +36,7 @@ export const Landing: React.FC<LandingProps> = ({ onStartCalculator }) => {
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl md:text-7xl font-bold tracking-tight text-stone-900 dark:text-white"
           >
-            Power Your Home with <span className="text-amber-500">Solar Energy</span>
+            Join the <span className="text-amber-500">Clean Energy</span> Revolution
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -44,7 +44,7 @@ export const Landing: React.FC<LandingProps> = ({ onStartCalculator }) => {
             transition={{ delay: 0.1 }}
             className="text-xl text-stone-600 dark:text-stone-400 max-w-2xl mx-auto"
           >
-            Calculate your potential savings, environmental impact, and system requirements in seconds.
+            SolarPulse empowers you to take control of your energy future. Save the planet while saving thousands on your utility bills.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -68,10 +68,10 @@ export const Landing: React.FC<LandingProps> = ({ onStartCalculator }) => {
       {/* Benefits Section */}
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {[
-          { icon: DollarSign, title: "Reduce Bills", desc: "Slash your monthly electricity costs." },
-          { icon: Leaf, title: "Eco-Friendly", desc: "Reduce your carbon footprint." },
-          { icon: Shield, title: "Independence", desc: "Protect from rising utility rates." },
-          { icon: Zap, title: "Value", desc: "Increase your property market value." }
+          { icon: DollarSign, title: "Energy Freedom", desc: "Break free from rising utility rates and achieve true energy independence." },
+          { icon: Leaf, title: "Planet First", desc: "Directly combat climate change by reducing your household carbon footprint." },
+          { icon: Shield, title: "Reliable Power", desc: "Secure your home with sustainable energy that works for you, day and night." },
+          { icon: Zap, title: "Smart Investment", desc: "Increase your property value while enjoying immediate monthly savings." }
         ].map((benefit, i) => (
           <motion.div 
             key={i}

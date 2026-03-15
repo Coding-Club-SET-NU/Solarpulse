@@ -31,7 +31,7 @@ const PRODUCTS: Product[] = [
     name: 'Victron MultiPlus-II 5kVA',
     description: 'Professional hybrid inverter/charger with ESS functionality and seamless power transfer.',
     price: 1380.00,
-    image: 'https://images.unsplash.com/photo-1558444479-c84825927505?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=800',
     category: 'Inverters',
     specs: ['Output: 5000VA / 4000W', 'Peak Power: 9000W', 'Max Efficiency: 95%', 'IP21 Rated']
   },
@@ -49,7 +49,7 @@ const PRODUCTS: Product[] = [
     name: 'Tesla Powerwall 3 (13.5kWh)',
     description: 'Integrated battery system that stores solar energy for backup protection and self-consumption.',
     price: 8500.00,
-    image: 'https://images.unsplash.com/photo-1620210637391-51263776cd5d?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&q=80&w=800',
     category: 'Storage',
     specs: ['Usable Capacity: 13.5kWh', 'Power: 11.5kW Continuous', 'Scalable up to 4 units']
   },
@@ -67,7 +67,8 @@ const PRODUCTS: Product[] = [
 export const Store: React.FC<{ initialOpen?: boolean }> = ({ initialOpen = false }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(initialOpen);
-  const [checkoutStep, setCheckoutStep] = useState<'shopping' | 'checkout' | 'success'>('shopping');
+  const [checkoutStep, setCheckoutStep] = useState<'shopping' | 'checkout' | 'success' | 'error'>('shopping');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const addToCart = (product: Product) => {
     setCart(prev => {
@@ -97,8 +98,9 @@ export const Store: React.FC<{ initialOpen?: boolean }> = ({ initialOpen = false
 
   const handleCheckout = (e: React.FormEvent) => {
     e.preventDefault();
-    setCheckoutStep('success');
-    setCart([]);
+    // Simulate "Out of Stock" error
+    setErrorMessage('Sorry, some items in your cart are currently out of stock due to high demand. Please try again later.');
+    setCheckoutStep('error');
   };
 
   if (checkoutStep === 'success') {
@@ -113,11 +115,35 @@ export const Store: React.FC<{ initialOpen?: boolean }> = ({ initialOpen = false
         </motion.div>
         <h2 className="text-3xl font-bold text-stone-900 dark:text-white">Order Confirmed!</h2>
         <p className="text-stone-600 dark:text-stone-400 max-w-md mx-auto">
-          Thank you for your purchase. We've sent a confirmation email to your registered address. Your solar equipment will be shipped within 2-3 business days.
+          Thank you for your purchase. We\'ve sent a confirmation email to your registered address. Your solar equipment will be shipped within 2-3 business days.
         </p>
         <button 
           onClick={() => setCheckoutStep('shopping')}
           className="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-xl font-bold transition-colors"
+        >
+          Back to Store
+        </button>
+      </div>
+    );
+  }
+
+  if (checkoutStep === 'error') {
+    return (
+      <div className="py-20 text-center space-y-6">
+        <motion.div 
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          className="inline-flex items-center justify-center w-20 h-20 bg-red-100 dark:bg-red-900/30 text-red-500 rounded-full mb-4"
+        >
+          <Package className="h-10 w-10" />
+        </motion.div>
+        <h2 className="text-3xl font-bold text-stone-900 dark:text-white">Out of Stock</h2>
+        <p className="text-stone-600 dark:text-stone-400 max-w-md mx-auto">
+          {errorMessage}
+        </p>
+        <button 
+          onClick={() => setCheckoutStep('shopping')}
+          className="bg-stone-900 dark:bg-white text-white dark:text-stone-900 px-8 py-3 rounded-xl font-bold transition-colors"
         >
           Back to Store
         </button>
@@ -247,7 +273,12 @@ export const Store: React.FC<{ initialOpen?: boolean }> = ({ initialOpen = false
                 ) : (
                   cart.map(item => (
                     <div key={item.id} className="flex gap-4">
-                      <img src={item.image} alt={item.name} className="w-20 h-20 rounded-2xl object-cover" />
+                      <img 
+                        src={item.image} 
+                        alt={item.name} 
+                        className="w-20 h-20 rounded-2xl object-cover" 
+                        referrerPolicy="no-referrer"
+                      />
                       <div className="flex-grow">
                         <h4 className="font-bold text-stone-900 dark:text-white text-sm mb-1">{item.name}</h4>
                         <p className="text-amber-500 font-bold text-sm mb-3">${item.price.toLocaleString()}</p>

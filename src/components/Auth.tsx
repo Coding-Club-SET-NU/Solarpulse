@@ -1,7 +1,7 @@
 import React from 'react';
 import { auth } from '../firebase';
-import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
-import { Sun, LogIn } from 'lucide-react';
+import { signInWithPopup, GoogleAuthProvider, signInAnonymously } from 'firebase/auth';
+import { Sun, LogIn, UserCircle } from 'lucide-react';
 
 export const Auth: React.FC = () => {
   const handleSignIn = async () => {
@@ -10,6 +10,14 @@ export const Auth: React.FC = () => {
       await signInWithPopup(auth, provider);
     } catch (error) {
       console.error('Auth error:', error);
+    }
+  };
+
+  const handleDemoSignIn = async () => {
+    try {
+      await signInAnonymously(auth);
+    } catch (error) {
+      console.error('Demo Auth error:', error);
     }
   };
 
@@ -25,10 +33,18 @@ export const Auth: React.FC = () => {
         </p>
         <button
           onClick={handleSignIn}
-          className="w-full flex items-center justify-center space-x-3 bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200 px-6 py-3 rounded-xl font-medium hover:bg-stone-50 dark:hover:bg-stone-700 transition-colors"
+          className="w-full flex items-center justify-center space-x-3 bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200 px-6 py-3 rounded-xl font-medium hover:bg-stone-50 dark:hover:bg-stone-700 transition-colors mb-4"
         >
           <img src="https://www.google.com/favicon.ico" alt="Google" className="w-5 h-5" referrerPolicy="no-referrer" />
           <span>Continue with Google</span>
+        </button>
+
+        <button
+          onClick={handleDemoSignIn}
+          className="w-full flex items-center justify-center space-x-3 bg-amber-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-amber-600 transition-colors"
+        >
+          <UserCircle className="h-5 w-5" />
+          <span>Try Demo Login (Free)</span>
         </button>
       </div>
     </div>

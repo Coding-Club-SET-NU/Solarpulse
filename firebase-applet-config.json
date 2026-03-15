@@ -1,10 +1,10 @@
 {
-  "projectId": "gen-lang-client-0468378070",
-  "appId": "1:447665148883:web:28d9f651a2b5dce2cc1526",
-  "apiKey": "AIzaSyCUyWrLUpHInBcVlaSdJ0_NzTEZv1V8fXs",
-  "authDomain": "gen-lang-client-0468378070.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-06cc532b-8dba-441e-a272-a02319323fdf",
-  "storageBucket": "gen-lang-client-0468378070.firebasestorage.app",
-  "messagingSenderId": "447665148883",
+  "projectId": "YOUR_PROJECT_ID",
+  "appId": "YOUR_APP_ID",
+  "apiKey": "YOUR_API_KEY",
+  "authDomain": "YOUR_AUTH_DOMAIN",
+  "firestoreDatabaseId": "YOUR_FIRESTORE_DATABASE_ID",
+  "storageBucket": "YOUR_STORAGE_BUCKET",
+  "messagingSenderId": "YOUR_MESSAGING_SENDER_ID",
   "measurementId": ""
 }
