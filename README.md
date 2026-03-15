@@ -43,8 +43,8 @@ Visit the platform directly at:
 Local Development
 To run this project on your machine:
  * Clone the repository:
-   git clone https://github.com/your-username/solarpulse.git
-
+   git clone 
+https://github.com/rk0415412-ui/Solarpulse
  * Install dependencies:
    npm install
 
