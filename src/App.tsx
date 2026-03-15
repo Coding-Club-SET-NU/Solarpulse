@@ -138,6 +138,7 @@ const App: React.FC = () => {
         {activeTab === 'faq' && <FAQ />}
         {activeTab === 'blog' && <Blog />}
         {activeTab === 'store' && <Store />}
+        {activeTab === 'checkout' && <Store initialOpen={true} />}
         {activeTab === 'about' && <About />}
 
         {activeTab === 'calculator' && (

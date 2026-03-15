@@ -19,54 +19,54 @@ interface CartItem extends Product {
 const PRODUCTS: Product[] = [
   {
     id: 'p1',
-    name: '450W Monocrystalline Solar Panel',
-    description: 'High-efficiency PERC solar cells with excellent low-light performance.',
-    price: 299.99,
-    image: 'https://picsum.photos/seed/solar-panel/400/400',
+    name: 'Jinko Solar Tiger Neo 470W',
+    description: 'N-Type Monocrystalline Bifacial module with HOT 2.0 technology for higher reliability.',
+    price: 345.00,
+    image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=800',
     category: 'Panels',
-    specs: ['Efficiency: 20.8%', 'Dimensions: 1903 x 1134 x 30mm', 'Weight: 24.2kg']
+    specs: ['Efficiency: 22.02%', 'Bifaciality: 70±5%', 'Weight: 24.2kg', 'Warranty: 25 Years']
   },
   {
     id: 'p2',
-    name: '5kW Hybrid Solar Inverter',
-    description: 'Pure sine wave inverter with integrated MPPT charge controller and battery support.',
-    price: 1249.00,
-    image: 'https://picsum.photos/seed/inverter/400/400',
+    name: 'Victron MultiPlus-II 5kVA',
+    description: 'Professional hybrid inverter/charger with ESS functionality and seamless power transfer.',
+    price: 1380.00,
+    image: 'https://images.unsplash.com/photo-1558444479-c84825927505?auto=format&fit=crop&q=80&w=800',
     category: 'Inverters',
-    specs: ['Max Input: 6500W', 'Efficiency: 97.6%', 'IP65 Rated']
+    specs: ['Output: 5000VA / 4000W', 'Peak Power: 9000W', 'Max Efficiency: 95%', 'IP21 Rated']
   },
   {
     id: 'p3',
-    name: 'Universal Solar Mounting Bracket Kit',
-    description: 'Adjustable aluminum mounting system for tiled or metal roofs.',
-    price: 89.50,
-    image: 'https://picsum.photos/seed/bracket/400/400',
+    name: 'K2 Systems Roof Mounting Kit',
+    description: 'German-engineered mounting system for pitched tile roofs. High-grade aluminum.',
+    price: 115.00,
+    image: 'https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?auto=format&fit=crop&q=80&w=800',
     category: 'Hardware',
-    specs: ['Material: AL6005-T5', 'Wind Load: 60m/s', 'Tilt: 10-60 degrees']
+    specs: ['Material: Aluminum / Stainless', 'Wind Load: Up to 120mph', 'MCS Certified']
   },
   {
     id: 'p4',
-    name: '10kWh Lithium Battery Storage',
-    description: 'LiFePO4 battery pack with smart BMS for long-lasting energy storage.',
-    price: 4500.00,
-    image: 'https://picsum.photos/seed/battery/400/400',
+    name: 'Tesla Powerwall 3 (13.5kWh)',
+    description: 'Integrated battery system that stores solar energy for backup protection and self-consumption.',
+    price: 8500.00,
+    image: 'https://images.unsplash.com/photo-1620210637391-51263776cd5d?auto=format&fit=crop&q=80&w=800',
     category: 'Storage',
-    specs: ['Cycles: 6000+', 'Nominal Voltage: 51.2V', 'Max Discharge: 100A']
+    specs: ['Usable Capacity: 13.5kWh', 'Power: 11.5kW Continuous', 'Scalable up to 4 units']
   },
   {
     id: 'p5',
-    name: 'Solar Connector Tool Kit',
-    description: 'Professional crimping tool set for MC4 connectors and solar cable management.',
-    price: 45.00,
-    image: 'https://picsum.photos/seed/tools/400/400',
-    category: 'Tools',
-    specs: ['Includes: Crimper, Stripper, Wrenches', 'Case Included']
+    name: 'Fronius Smart Meter TS 65A-3',
+    description: 'Bidirectional meter for optimizing self-consumption and recording the load curve.',
+    price: 210.00,
+    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800',
+    category: 'Monitoring',
+    specs: ['Nominal Voltage: 208-480V', 'Max Current: 65A', 'Interface: Modbus RTU']
   }
 ];
 
-export const Store: React.FC = () => {
+export const Store: React.FC<{ initialOpen?: boolean }> = ({ initialOpen = false }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(initialOpen);
   const [checkoutStep, setCheckoutStep] = useState<'shopping' | 'checkout' | 'success'>('shopping');
 
   const addToCart = (product: Product) => {

@@ -5,44 +5,49 @@ import { Calendar, User, ArrowRight, BookOpen } from 'lucide-react';
 export const Blog: React.FC = () => {
   const posts = [
     {
-      title: "The Future of Residential Solar: What to Expect in 2026",
-      excerpt: "From higher efficiency panels to integrated home energy management systems, the landscape of home solar is evolving rapidly.",
-      author: "Dr. Elena Vance",
-      date: "March 10, 2026",
-      category: "Technology",
-      image: "https://picsum.photos/seed/solar1/800/600"
+      title: "Solar Energy 101: How Do Solar Panels Work?",
+      excerpt: "Learn the basics of photovoltaic technology and how sunlight is converted into electricity for your home.",
+      author: "EnergySage",
+      date: "March 12, 2026",
+      category: "Education",
+      image: "https://picsum.photos/seed/solar1/800/600",
+      url: "https://www.energysage.com/solar/how-solar-panels-work/"
     },
     {
-      title: "How Solar Energy Can Increase Your Home's Market Value",
-      excerpt: "Studies show that homes with solar installations sell for more and faster than those without. Learn the financial benefits beyond just energy savings.",
-      author: "James Miller",
-      date: "March 5, 2026",
-      category: "Finance",
-      image: "https://picsum.photos/seed/solar2/800/600"
+      title: "Top 10 Benefits of Solar Energy",
+      excerpt: "From reducing your carbon footprint to saving thousands on electricity bills, discover why solar is the future.",
+      author: "Solar Power World",
+      date: "March 8, 2026",
+      category: "Benefits",
+      image: "https://picsum.photos/seed/solar2/800/600",
+      url: "https://www.solarpowerworldonline.com/2023/01/what-are-the-benefits-of-solar-energy/"
     },
     {
-      title: "Breaking Down the Federal Solar Tax Credit (ITC)",
-      excerpt: "Everything you need to know about the 30% federal tax credit and how it can significantly reduce your upfront solar costs.",
-      author: "Sarah Thompson",
-      date: "February 28, 2026",
+      title: "The 2026 Guide to Solar Tax Credits",
+      excerpt: "A comprehensive breakdown of the Federal Investment Tax Credit (ITC) and how to claim your 30% savings.",
+      author: "SEIA",
+      date: "March 1, 2026",
       category: "Policy",
-      image: "https://picsum.photos/seed/solar3/800/600"
+      image: "https://picsum.photos/seed/solar3/800/600",
+      url: "https://www.seia.org/initiatives/solar-investment-tax-credit-itc"
     },
     {
-      title: "Solar vs. Grid: A Cost Comparison Over 25 Years",
-      excerpt: "We run the numbers on long-term energy costs. See why solar is the clear winner for long-term financial stability.",
-      author: "Michael Chen",
-      date: "February 20, 2026",
-      category: "Analysis",
-      image: "https://picsum.photos/seed/solar4/800/600"
+      title: "Best Solar Panels of 2026: Expert Reviews",
+      excerpt: "We compare the efficiency, warranty, and performance of the top solar panel brands on the market today.",
+      author: "Clean Energy Reviews",
+      date: "February 25, 2026",
+      category: "Reviews",
+      image: "https://picsum.photos/seed/solar4/800/600",
+      url: "https://www.cleanenergyreviews.info/blog/best-solar-panels-top-efficiency"
     },
     {
-      title: "The Environmental Impact of Switching to Solar",
-      excerpt: "How much CO2 are you actually saving? We look at the real-world environmental benefits of a standard 6kW residential system.",
-      author: "Dr. Elena Vance",
-      date: "February 15, 2026",
-      category: "Environment",
-      image: "https://picsum.photos/seed/solar5/800/600"
+      title: "Home Battery Storage: Is It Worth It?",
+      excerpt: "Explore the pros and cons of adding a battery backup to your solar system for energy independence.",
+      author: "Wood Mackenzie",
+      date: "February 18, 2026",
+      category: "Storage",
+      image: "https://picsum.photos/seed/solar5/800/600",
+      url: "https://www.woodmac.com/news/opinion/is-residential-battery-storage-worth-it/"
     }
   ];
 
@@ -82,7 +87,12 @@ export const Blog: React.FC = () => {
               </div>
             </div>
             
-            <div className="p-8 flex-grow flex flex-col">
+            <a 
+              href={post.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-8 flex-grow flex flex-col"
+            >
               <div className="flex items-center text-xs text-stone-400 dark:text-stone-500 mb-4 space-x-4">
                 <div className="flex items-center">
                   <Calendar className="h-3 w-3 mr-1" />
@@ -102,11 +112,11 @@ export const Blog: React.FC = () => {
                 {post.excerpt}
               </p>
               
-              <button className="flex items-center text-amber-500 font-bold text-sm group/btn">
+              <div className="flex items-center text-amber-500 font-bold text-sm group/btn">
                 Read Article
                 <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
+              </div>
+            </a>
           </motion.article>
         ))}
       </div>

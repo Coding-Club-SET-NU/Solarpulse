@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sun, BarChart3, History, LogOut, User, Moon, Home, HelpCircle, Users, BookOpen, ShoppingBag } from 'lucide-react';
+import { Sun, BarChart3, History, LogOut, User, Moon, Home, HelpCircle, Users, BookOpen, ShoppingBag, CreditCard } from 'lucide-react';
 import { auth } from '../firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
@@ -26,6 +26,7 @@ export const Layout: React.FC<LayoutProps> = ({
     { id: 'benefits', label: 'Benefits', icon: Sun },
     { id: 'blog', label: 'Blog', icon: BookOpen },
     { id: 'store', label: 'Store', icon: ShoppingBag },
+    { id: 'checkout', label: 'Checkout', icon: CreditCard },
     { id: 'calculator', label: 'Calculator', icon: BarChart3 },
     { id: 'faq', label: 'FAQ', icon: HelpCircle },
     { id: 'about', label: 'About', icon: Users },
