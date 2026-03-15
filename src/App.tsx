@@ -9,6 +9,7 @@ import { About } from './components/About';
 import { Benefits } from './components/Benefits';
 import { FAQ } from './components/FAQ';
 import { Blog } from './components/Blog';
+import { Store } from './components/Store';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SolarProject, EstimationResults } from './types';
 import { calculateSolarPotential } from './services/solarService';
@@ -136,6 +137,7 @@ const App: React.FC = () => {
         {activeTab === 'benefits' && <Benefits />}
         {activeTab === 'faq' && <FAQ />}
         {activeTab === 'blog' && <Blog />}
+        {activeTab === 'store' && <Store />}
         {activeTab === 'about' && <About />}
 
         {activeTab === 'calculator' && (

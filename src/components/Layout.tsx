@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sun, BarChart3, History, LogOut, User, Moon, Home, HelpCircle, Users, BookOpen } from 'lucide-react';
+import { Sun, BarChart3, History, LogOut, User, Moon, Home, HelpCircle, Users, BookOpen, ShoppingBag } from 'lucide-react';
 import { auth } from '../firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
@@ -25,14 +25,16 @@ export const Layout: React.FC<LayoutProps> = ({
     { id: 'landing', label: 'Home', icon: Home },
     { id: 'benefits', label: 'Benefits', icon: Sun },
     { id: 'blog', label: 'Blog', icon: BookOpen },
+    { id: 'store', label: 'Store', icon: ShoppingBag },
     { id: 'calculator', label: 'Calculator', icon: BarChart3 },
     { id: 'faq', label: 'FAQ', icon: HelpCircle },
     { id: 'about', label: 'About', icon: Users },
   ];
 
   return (
-    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans transition-colors duration-300 flex flex-col">
-      <nav className="bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 sticky top-0 z-50">
+    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans transition-colors duration-300 flex flex-col pb-20 sm:pb-0">
+      {/* Desktop Navigation (Top) */}
+      <nav className="hidden sm:block bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex items-center cursor-pointer" onClick={() => setActiveTab('landing')}>
@@ -40,7 +42,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <span className="text-xl font-bold tracking-tight dark:text-white">SolarPulse</span>
             </div>
             
-            <div className="hidden sm:flex sm:space-x-8 items-center">
+            <div className="flex space-x-8 items-center">
               {navItems.map((item) => (
                 <button
                   key={item.id}
@@ -89,6 +91,50 @@ export const Layout: React.FC<LayoutProps> = ({
               )}
             </div>
           </div>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation Header (Top) */}
+      <nav className="sm:hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 sticky top-0 z-50 px-4 h-16 flex items-center justify-between">
+        <div className="flex items-center cursor-pointer" onClick={() => setActiveTab('landing')}>
+          <Sun className="h-6 w-6 text-amber-500 mr-2" />
+          <span className="text-lg font-bold tracking-tight dark:text-white">SolarPulse</span>
+        </div>
+        <div className="flex items-center space-x-2">
+          <button
+            onClick={toggleDarkMode}
+            className="p-2 text-stone-500 dark:text-stone-400"
+          >
+            {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
+          {!user && (
+            <button
+              onClick={() => setActiveTab('auth')}
+              className="bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium"
+            >
+              Sign In
+            </button>
+          )}
+        </div>
+      </nav>
+
+      {/* Mobile Navigation Bar (Bottom) */}
+      <nav className="sm:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 z-50 px-2 pb-safe">
+        <div className="flex justify-around items-center h-16">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`flex flex-col items-center justify-center w-full h-full transition-colors ${
+                activeTab === item.id
+                  ? 'text-amber-500'
+                  : 'text-stone-400 dark:text-stone-500'
+              }`}
+            >
+              <item.icon className="h-5 w-5 mb-1" />
+              <span className="text-[10px] font-medium">{item.label}</span>
+            </button>
+          ))}
         </div>
       </nav>
 
