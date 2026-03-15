@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "SolarProject": {
+      "title": "Solar Project",
+      "description": "A saved solar estimation project.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the owner." },
+        "name": { "type": "string", "description": "Project name." },
+        "location": { "type": "object", "description": "Location details." },
+        "system": { "type": "object", "description": "System specifications." },
+        "financials": { "type": "object", "description": "Financial details." },
+        "usage": { "type": "object", "description": "Energy usage data." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "location", "system", "financials", "usage", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "SolarProject",
+      "description": "Collection of solar projects."
+    }
+  }
+}

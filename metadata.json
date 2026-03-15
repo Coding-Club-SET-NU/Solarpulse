@@ -1,0 +1,5 @@
+{
+  "name": "SolarPulse - Solar Energy Estimator",
+  "description": "A comprehensive solar energy estimation tool to calculate production, savings, and environmental impact.",
+  "requestFramePermissions": ["geolocation"]
+}

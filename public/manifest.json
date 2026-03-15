@@ -1,0 +1,15 @@
+{
+  "short_name": "SolarPulse",
+  "name": "SolarPulse - Solar Energy Estimator",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/439/439842.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#f59e0b",
+  "background_color": "#fafaf9"
+}
