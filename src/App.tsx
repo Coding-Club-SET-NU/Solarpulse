@@ -4,6 +4,11 @@ import { Auth } from './components/Auth';
 import { SolarForm } from './components/SolarForm';
 import { Dashboard } from './components/Dashboard';
 import { ProjectList } from './components/ProjectList';
+import { Landing } from './components/Landing';
+import { About } from './components/About';
+import { Benefits } from './components/Benefits';
+import { FAQ } from './components/FAQ';
+import { Blog } from './components/Blog';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SolarProject, EstimationResults } from './types';
 import { calculateSolarPotential } from './services/solarService';
@@ -15,12 +20,29 @@ import { Sparkles, Save, Share2, FileText, CheckCircle2, XCircle } from 'lucide-
 
 const App: React.FC = () => {
   const [user, loading] = useAuthState(auth);
-  const [activeTab, setActiveTab] = useState('calculator');
+  const [activeTab, setActiveTab] = useState('landing');
   const [currentProject, setCurrentProject] = useState<SolarProject | null>(null);
   const [results, setResults] = useState<EstimationResults | null>(null);
   const [aiAdvice, setAiAdvice] = useState<string>('');
   const [isGeneratingAdvice, setIsGeneratingAdvice] = useState(false);
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') === 'dark' || 
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDarkMode]);
 
   useEffect(() => {
     if (notification) {
@@ -28,6 +50,8 @@ const App: React.FC = () => {
       return () => clearTimeout(timer);
     }
   }, [notification]);
+
+  const toggleDarkMode = () => setIsDarkMode(!isDarkMode);
 
   const handleCalculate = (project: SolarProject) => {
     const calculationResults = calculateSolarPotential(project);
@@ -79,7 +103,7 @@ const App: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-stone-50">
+      <div className="min-h-screen flex items-center justify-center bg-stone-50 dark:bg-stone-950">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500"></div>
       </div>
     );
@@ -87,10 +111,17 @@ const App: React.FC = () => {
 
   return (
     <ErrorBoundary>
-      <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+      <Layout 
+        activeTab={activeTab} 
+        setActiveTab={setActiveTab}
+        isDarkMode={isDarkMode}
+        toggleDarkMode={toggleDarkMode}
+      >
         {notification && (
           <div className={`fixed top-20 right-4 z-[100] flex items-center space-x-2 px-6 py-3 rounded-xl shadow-lg border animate-in fade-in slide-in-from-top-4 duration-300 ${
-            notification.type === 'success' ? 'bg-emerald-50 border-emerald-100 text-emerald-800' : 'bg-red-50 border-red-100 text-red-800'
+            notification.type === 'success' 
+              ? 'bg-emerald-50 border-emerald-100 text-emerald-800 dark:bg-emerald-900/20 dark:border-emerald-900/30 dark:text-emerald-400' 
+              : 'bg-red-50 border-red-100 text-red-800 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400'
           }`}>
             {notification.type === 'success' ? <CheckCircle2 className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
             <span className="font-medium">{notification.message}</span>
@@ -98,13 +129,22 @@ const App: React.FC = () => {
         )}
         {activeTab === 'auth' && <Auth />}
         
+        {activeTab === 'landing' && (
+          <Landing onStartCalculator={() => setActiveTab('calculator')} />
+        )}
+
+        {activeTab === 'benefits' && <Benefits />}
+        {activeTab === 'faq' && <FAQ />}
+        {activeTab === 'blog' && <Blog />}
+        {activeTab === 'about' && <About />}
+
         {activeTab === 'calculator' && (
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h1 className="text-4xl font-bold text-stone-900 mb-4 tracking-tight">
+              <h1 className="text-4xl font-bold text-stone-900 dark:text-white mb-4 tracking-tight">
                 Calculate Your Solar Potential
               </h1>
-              <p className="text-lg text-stone-600 max-w-2xl mx-auto">
+              <p className="text-lg text-stone-600 dark:text-stone-400 max-w-2xl mx-auto">
                 Enter your details below to get a comprehensive estimate of your solar energy production and financial savings.
               </p>
             </div>
@@ -116,24 +156,24 @@ const App: React.FC = () => {
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h1 className="text-3xl font-bold text-stone-900">{currentProject.name}</h1>
-                <p className="text-stone-500">Results based on {currentProject.system.sizeKw}kW system</p>
+                <h1 className="text-3xl font-bold text-stone-900 dark:text-white">{currentProject.name}</h1>
+                <p className="text-stone-500 dark:text-stone-400">Results based on {currentProject.system.sizeKw}kW system</p>
               </div>
               <div className="flex items-center space-x-3">
                 {user && (
                   <button
                     onClick={handleSaveProject}
-                    className="flex items-center space-x-2 bg-white border border-stone-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-50 transition-colors"
+                    className="flex items-center space-x-2 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors text-stone-900 dark:text-white"
                   >
                     <Save className="h-4 w-4" />
                     <span>Save Project</span>
                   </button>
                 )}
-                <button className="flex items-center space-x-2 bg-white border border-stone-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-50 transition-colors">
+                <button className="flex items-center space-x-2 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors text-stone-900 dark:text-white">
                   <Share2 className="h-4 w-4" />
                   <span>Share</span>
                 </button>
-                <button className="flex items-center space-x-2 bg-stone-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-800 transition-colors">
+                <button className="flex items-center space-x-2 bg-stone-900 dark:bg-white dark:text-stone-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-100 transition-colors">
                   <FileText className="h-4 w-4" />
                   <span>Report</span>
                 </button>
@@ -143,20 +183,20 @@ const App: React.FC = () => {
             <Dashboard results={results} project={currentProject} />
 
             {/* AI Advisor Section */}
-            <div className="bg-amber-50 border border-amber-100 p-8 rounded-3xl">
+            <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-100 dark:border-amber-900/20 p-8 rounded-3xl">
               <div className="flex items-center mb-6">
                 <Sparkles className="h-6 w-6 text-amber-500 mr-2" />
-                <h3 className="text-xl font-bold text-amber-900">AI Solar Advisor</h3>
+                <h3 className="text-xl font-bold text-amber-900 dark:text-amber-400">AI Solar Advisor</h3>
               </div>
               {isGeneratingAdvice ? (
-                <div className="flex items-center space-x-2 text-amber-700">
+                <div className="flex items-center space-x-2 text-amber-700 dark:text-amber-500">
                   <div className="animate-pulse h-2 w-2 bg-amber-400 rounded-full"></div>
                   <div className="animate-pulse h-2 w-2 bg-amber-400 rounded-full"></div>
                   <div className="animate-pulse h-2 w-2 bg-amber-400 rounded-full"></div>
                   <span>Generating expert advice...</span>
                 </div>
               ) : (
-                <div className="prose prose-amber max-w-none text-amber-900/80">
+                <div className="prose prose-amber max-w-none text-amber-900/80 dark:text-amber-400/80">
                   {aiAdvice.split('\n').map((line, i) => (
                     <p key={i}>{line}</p>
                   ))}
@@ -168,7 +208,7 @@ const App: React.FC = () => {
 
         {activeTab === 'projects' && (
           <div className="space-y-8">
-            <h1 className="text-3xl font-bold text-stone-900">My Saved Projects</h1>
+            <h1 className="text-3xl font-bold text-stone-900 dark:text-white">My Saved Projects</h1>
             {user ? (
               <ProjectList onSelect={(p) => {
                 setCurrentProject(p);
@@ -177,7 +217,7 @@ const App: React.FC = () => {
               }} />
             ) : (
               <div className="text-center py-20">
-                <p className="text-stone-500 mb-6">Sign in to view and manage your saved projects.</p>
+                <p className="text-stone-500 dark:text-stone-400 mb-6">Sign in to view and manage your saved projects.</p>
                 <button
                   onClick={() => setActiveTab('auth')}
                   className="bg-amber-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-amber-600 transition-colors"

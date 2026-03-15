@@ -45,32 +45,38 @@ export const Dashboard: React.FC<DashboardProps> = ({ results, project }) => {
       {/* Summary Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((stat, i) => (
-          <div key={i} className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-            <div className={`${stat.bg} w-10 h-10 rounded-lg flex items-center justify-center mb-4`}>
+          <div key={i} className="bg-white dark:bg-stone-900 p-6 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-sm">
+            <div className={`${stat.bg} dark:bg-opacity-10 w-10 h-10 rounded-lg flex items-center justify-center mb-4`}>
               <stat.icon className={`h-6 w-6 ${stat.color}`} />
             </div>
-            <p className="text-sm text-stone-500 font-medium">{stat.label}</p>
-            <p className="text-2xl font-bold text-stone-900">{stat.value}</p>
+            <p className="text-sm text-stone-500 dark:text-stone-400 font-medium">{stat.label}</p>
+            <p className="text-2xl font-bold text-stone-900 dark:text-white">{stat.value}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Production Chart */}
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-          <h3 className="text-lg font-bold mb-6 flex items-center">
+        <div className="bg-white dark:bg-stone-900 p-6 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-sm">
+          <h3 className="text-lg font-bold mb-6 flex items-center dark:text-white">
             <Calendar className="h-5 w-5 mr-2 text-amber-500" />
             Estimated Monthly Production
           </h3>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={productionData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5f5f5" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5f5f5" className="dark:stroke-stone-800" />
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#78716c' }} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#78716c' }} />
                 <Tooltip 
-                  cursor={{ fill: '#fff7ed' }}
-                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                  cursor={{ fill: '#fff7ed', opacity: 0.1 }}
+                  contentStyle={{ 
+                    borderRadius: '12px', 
+                    border: 'none', 
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                    backgroundColor: '#1c1917',
+                    color: '#fff'
+                  }}
                 />
                 <Bar dataKey="value" fill="#f59e0b" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -79,8 +85,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ results, project }) => {
         </div>
 
         {/* ROI Chart */}
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-          <h3 className="text-lg font-bold mb-6 flex items-center">
+        <div className="bg-white dark:bg-stone-900 p-6 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-sm">
+          <h3 className="text-lg font-bold mb-6 flex items-center dark:text-white">
             <TrendingUp className="h-5 w-5 mr-2 text-emerald-500" />
             20-Year Financial Projection
           </h3>
@@ -93,11 +99,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ results, project }) => {
                     <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5f5f5" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5f5f5" className="dark:stroke-stone-800" />
                 <XAxis dataKey="year" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#78716c' }} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#78716c' }} />
                 <Tooltip 
-                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                  contentStyle={{ 
+                    borderRadius: '12px', 
+                    border: 'none', 
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                    backgroundColor: '#1c1917',
+                    color: '#fff'
+                  }}
                 />
                 <Area type="monotone" dataKey="savings" stroke="#10b981" fillOpacity={1} fill="url(#colorSavings)" strokeWidth={3} />
               </AreaChart>
@@ -107,7 +119,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ results, project }) => {
       </div>
 
       {/* Environmental Impact Details */}
-      <div className="bg-stone-900 text-white p-8 rounded-3xl shadow-xl overflow-hidden relative">
+      <div className="bg-stone-900 dark:bg-black text-white p-8 rounded-3xl shadow-xl overflow-hidden relative">
         <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
         <div className="relative z-10">
           <h3 className="text-2xl font-bold mb-8">Environmental Impact</h3>

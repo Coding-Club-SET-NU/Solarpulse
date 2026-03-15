@@ -1,5 +1,4 @@
 import express from "express";
-import { createServer as createViteServer } from "vite";
 import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs/promises";
@@ -16,23 +15,22 @@ async function startServer() {
     res.json({ status: "ok" });
   });
 
-  // Vite middleware for development
-  if (process.env.NODE_ENV !== "production") {
+  const isProduction = process.env.NODE_ENV === "production";
+
+  if (!isProduction) {
+    // Dynamic import Vite only in development
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
     });
     
-    // Use vite's connect instance as middleware
     app.use(vite.middlewares);
 
-    // Serve index.html for all non-API routes in dev
     app.use('*', async (req, res, next) => {
       const url = req.originalUrl;
       try {
-        // Read index.html from the root
         let template = await fs.readFile(path.resolve(process.cwd(), 'index.html'), 'utf-8');
-        // Apply Vite HTML transforms
         template = await vite.transformIndexHtml(url, template);
         res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
       } catch (e) {
@@ -42,17 +40,22 @@ async function startServer() {
     });
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    
+    // Serve static assets from dist
     app.use(express.static(distPath));
+
+    // Fallback all other routes to index.html for SPA
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT} [${isProduction ? 'PRODUCTION' : 'DEVELOPMENT'}]`);
   });
 }
 
 startServer().catch(err => {
   console.error("Failed to start server:", err);
+  process.exit(1);
 });
